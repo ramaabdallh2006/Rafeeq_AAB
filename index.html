@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b665c">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>رَفيق | القرآن والأذكار</title>
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#18312e;--muted:#71817d;--brand:#0b665c;--brand2:#138477;--gold:#d8a744;--line:#e5ece8;--soft:#e8f4f0;--shadow:0 8px 28px #123b2c0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}body.dark{--bg:#101b1a;--card:#192927;--ink:#edf7f3;--muted:#a5b8b1;--brand:#38b5a3;--brand2:#249687;--gold:#f2c66d;--line:#2b403c;--soft:#203b36;--shadow:0 8px 28px #0003}
+button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--brand);color:white;font-weight:700}button.secondary{background:var(--soft);color:var(--brand)}button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+header{background:linear-gradient(135deg,#084f49,#0e796b);color:#fff;padding:22px 16px 26px;text-align:center}header .brand{font-size:28px;font-weight:850;letter-spacing:.2px}header p{margin:3px 0 0;color:#d5eee8;font-size:13px}.topbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px;background:var(--card);border-bottom:1px solid var(--line)}select,input{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px;max-width:100%}
+nav{position:sticky;top:0;z-index:5;background:var(--card);display:flex;overflow:auto;gap:5px;padding:8px;border-bottom:1px solid var(--line)}nav button{flex:0 0 auto;background:transparent;color:var(--muted);padding:9px 12px;border-radius:10px}nav button.active{background:var(--soft);color:var(--brand)}
+main{max-width:850px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 13px;box-shadow:var(--shadow)}h2{font-size:20px;margin:0 0 12px}h3{font-size:17px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:var(--soft);color:var(--brand);padding:16px;border-radius:15px;text-align:right;min-height:95px}.tile b{display:block;font-size:16px}.tile span{font-size:12px;color:var(--muted)}.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:white;border:0}.hero .muted{color:#d5eee8}.big{font-size:30px;font-weight:800}.arabic{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:25px;line-height:2.1;text-align:center;direction:rtl!important;unicode-bidi:isolate!important;writing-mode:horizontal-tb;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.12em;}.latin-translit{direction:ltr;text-align:center;font-size:14px;line-height:1.7;color:var(--muted);margin:2px 4px 8px;font-family:system-ui,sans-serif}.ayah{padding:13px 10px;border-bottom:1px solid var(--line);border-radius:12px}.ayah:last-child{border:0}.ayah-word{display:inline-block;padding:0 2px;border-radius:5px}.ayah-word.word-playing{background:#f2c66d;color:#3b2b08;box-shadow:0 0 0 2px #f2c66d}.dark .ayah-word.word-playing{background:#b98b2e;color:#17120a}.pill{display:inline-block;border-radius:99px;background:var(--soft);color:var(--brand);padding:4px 10px;font-size:12px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.tasbih{width:170px;height:170px;border-radius:50%;margin:15px auto;background:linear-gradient(145deg,var(--brand),var(--brand2));display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;font-size:43px;box-shadow:0 12px 28px #0b665c35;user-select:none}.tasbih small{font-size:13px}.progress{height:8px;border-radius:20px;background:var(--line);overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--gold)}.notice{background:#fff7e5;color:#785516;padding:12px;border-radius:12px;font-size:13px}.dark .notice{background:#40351d;color:#f7d98d}.footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}.splash{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 35%,#168777,#06463f 72%);color:white;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}.splashbox{max-width:420px}.splash h1{font-size:42px;margin:0}.splash .gold{color:#f4ce79;font-size:24px;font-weight:800}.splash p{color:#e0f4ed}.splash button{background:#f4ce79;color:#174a41;padding:12px 30px;margin-top:15px}.hidden{display:none!important}audio{width:100%;margin-top:10px}a{color:var(--brand)}
+#quran{direction:rtl!important}#quranText{direction:rtl!important;unicode-bidi:embed;text-align:right}#quranText .arabic{direction:rtl!important;unicode-bidi:isolate!important;text-align:center;writing-mode:horizontal-tb;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.12em}#quranText .latin-translit{direction:ltr!important;unicode-bidi:isolate;text-align:center}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:22px}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash"><div class="splashbox"><div style="font-size:42px">☾</div><h1>رَفيق</h1><div class="gold">التقويم الهجري: <span id="splashHijri">—</span></div><div class="gold">صدقة جارية</div><p>اللهم اجعل هذا العمل خالصاً لوجهك الكريم، وانفع به المسلمين في كل مكان.</p><button onclick="enterApp()">ابدأ</button></div></div>
+<header><div class="brand" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap">رَفيق ☾ <span class="pill">التقويم الهجري</span></div><p>رفيقك للقرآن والأذكار والعبادة</p><p style="margin-top:9px;font-weight:800;color:#f4ce79">المهندسة روان محمد عبد الله</p></header>
+<div class="topbar">
+<button class="secondary" onclick="document.body.classList.toggle('dark')">🌙 الوضع الليلي</button>
+<select id="appLanguage" aria-label="لغة التطبيق"><option value="ar">العربية</option><option value="en">English</option><option value="tr">Türkçe</option><option value="ur">اردو</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="ms">Bahasa Melayu</option><option value="fa">فارسی</option><option value="zh">中文</option><option value="ja">日本語</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="sw">Kiswahili</option></select>
+<button class="ghost" id="installApp" style="display:none">＋ تثبيت رفيق</button>
+
+</div>
+<nav id="tabs">
+<button class="active" data-page="home">الرئيسية</button><button data-page="quran">القرآن</button><button data-page="azkar">الأذكار</button><button data-page="tasbih">السبحة</button><button data-page="hijriPage">التاريخ الهجري</button><button data-page="tajweed">التجويد</button><button data-page="names">أسماء الله</button><button data-page="about">عن التطبيق</button>
+</nav>
+<main>
+<section class="page active" id="home">
+<div class="card hero"><div class="muted">أهلاً بك في رَفيق</div><h2 style="font-size:25px;margin:4px 0">اجعل يومك عامراً بذكر الله</h2><div class="muted">آية، وذكر، وخطوة خير كل يوم.</div><p style="margin:12px 0 0;color:#f4ce79;font-weight:800">إعداد: المهندسة روان محمد عبد الله</p></div>
+<div class="card"><div class="row"><h2>🌙 التاريخ الهجري</h2><span class="pill" id="hijri">—</span></div><p id="homeHijri" class="muted">جارٍ عرض التاريخ الهجري...</p><div class="actions"><button onclick="showPage('hijriPage')">عرض التاريخ الهجري</button></div></div>
+<h2>ماذا تريد أن تفعل اليوم؟</h2><div class="grid">
+<button class="tile" onclick="showPage('quran')">📖<b>القرآن الكريم</b><span>السور والاستماع</span></button>
+<button class="tile" onclick="showPage('azkar')">🤲<b>الأذكار</b><span>أذكار يومية</span></button>
+
+<button class="tile" onclick="showPage('tasbih')">📿<b>السبحة</b><span>تسبيحك اليومي</span></button>
+<button class="tile" onclick="showPage('hijriPage')">🌙<b>التاريخ الهجري</b><span>التاريخ الإسلامي اليوم</span></button>
+<button class="tile" onclick="showPage('tajweed')">✨<b>تعلم التجويد</b><span>أحكام وأمثلة</span></button>
+<button class="tile" onclick="showPage('names')">🌿<b>أسماء الله الحسنى</b><span>تعرّف إلى الأسماء</span></button>
+</div>
+
+</section>
+<section class="page" id="quran">
+<div class="card"><h2>📖 القرآن الكريم</h2><div class="row"><select id="surahSelect" style="flex:1"><option>جارٍ تحميل السور...</option></select><button onclick="loadSurah()">افتح السورة</button></div><label class="muted" for="reciter">القارئ الصوتي</label><select id="reciter" style="width:100%"><option value="Alafasy_128kbps">مشاري العفاسي</option><option value="Husary_128kbps">محمود خليل الحصري</option><option value="Minshawy_Murattal_128kbps">محمد صديق المنشاوي</option></select><audio id="audio" controls preload="none"></audio><button class="secondary" onclick="playFullSurah()">▶ تشغيل السورة كاملة</button><span id="surahCompleteness" class="muted"></span><div id="quranText" class="muted" style="margin-top:12px">اختَر سورة ثم اضغط «افتح السورة».</div></div>
+<div class="notice">نص القرآن بالرسم العثماني من إصدار quran-uthmani عبر AlQuran Cloud، يُعرض كما يرد من المصدر دون تعديل. للمراجعة المرجعية لنص الرسم العثماني المُدقّق: <a href="https://tanzil.net/" target="_blank" rel="noopener">مشروع تنزيل (Tanzil)</a>. التلاوة الصوتية من القارئ المختار. يلزم اتصال بالإنترنت للتحميل والتشغيل.</div>
+</section>
+<section class="page" id="azkar">
+<h2>🤲 الأذكار اليومية</h2><div class="muted" style="margin-bottom:12px">اضغط «تم» بعد قراءة الذكر لمتابعة وردك.</div><div id="azkarList"></div>
+</section>
+<section class="page" id="tasbih">
+<div class="card" style="text-align:center"><h2>📿 السبحة الإلكترونية</h2><div class="row"><label for="dhikr">اختر الذكر</label><select id="dhikr" onchange="resetTasbih();updateDhikrPronunciation()"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>أستغفر الله</option><option>لا إله إلا الله</option><option>اللهم صلِّ على محمد</option></select></div><div id="dhikrPronunciation" class="latin-translit" lang="en" dir="ltr" aria-live="polite">Subhan Allah</div><div class="tasbih" role="button" tabindex="0" onclick="countTasbih()" onkeydown="if(event.key==='Enter'||event.key===' '){countTasbih()}"><span id="count">0</span><small>اضغط للتسبيح</small></div><div class="muted">الهدف: <span id="goalText">33</span></div><div class="actions" style="justify-content:center"><button onclick="countTasbih()">سبّح</button><button class="secondary" onclick="resetTasbih()">تصفير</button><select id="goal" onchange="document.getElementById('goalText').textContent=this.value"><option>33</option><option>100</option><option>500</option></select></div></div></section>
+<section class="page" id="hijriPage">
+<div class="card" style="text-align:center">
+<h2>🌙 التاريخ الهجري</h2>
+<div id="hijriFull" class="big" style="font-size:30px;margin:18px 0">جارٍ عرض التاريخ...</div>
+<p class="muted">التاريخ حسب التقويم الهجري المحسوب على الجهاز.</p>
+</div>
+</section>
+<section class="page" id="tajweed">
+<h2>✨ مبادئ التجويد</h2>
+<div class="card"><h3>1. الإظهار الحلقي</h3><p>إخراج النون الساكنة أو التنوين واضحين من غير إدغام، إذا جاء بعدهما أحد حروف الحلق: ء، هـ، ع، ح، غ، خ.</p><p class="pill">مثال: مِنْ هَادٍ</p></div>
+<div class="card"><h3>2. الإدغام</h3><p>إدخال النون الساكنة أو التنوين في الحرف الذي بعدهما، وحروفه: ي، ر، م، ل، و، ن. وينقسم إلى إدغام بغنة وإدغام بغير غنة.</p><p class="pill">مثال: مَنْ يَعْمَلْ (إدغام بغنة)</p></div>
+<div class="card"><h3>3. الإقلاب</h3><p>قلب النون الساكنة أو التنوين ميماً مخفاة مع الغنة عند حرف الباء.</p><p class="pill">مثال: مِنْ بَعْدِ</p></div>
+<div class="card"><h3>4. الإخفاء الحقيقي</h3><p>النطق بالنون الساكنة أو التنوين بحالة بين الإظهار والإدغام مع الغنة عند حروف الإخفاء الخمسة عشر.</p><p class="pill">مثال: مِنْ شَرِّ</p></div>
+<div class="card"><h3>5. القلقلة</h3><p>اضطراب الصوت عند النطق بحروف قطب جد إذا كانت ساكنة.</p><p class="pill">مثال: الْفَلَقْ (عند الوقف على القاف)</p></div>
+<div class="card"><h3>6. المدود</h3><p>إطالة الصوت بحرف من حروف المد. للمدود أنواع ومقادير مختلفة بحسب السبب والرواية.</p><p class="pill">مثال المد الطبيعي: قَالَ</p></div>
+<div class="notice">هذا القسم مدخل مبسط، ولا يغني عن التلقي والمشافهة على يد معلّم/ة متقن/ة.</div>
+</section>
+<section class="page" id="names">
+<h2>🌿 أسماء الله الحسنى</h2><div class="grid" id="namesGrid"></div>
+</section>
+<section class="page" id="about">
+<div class="card"><h2>عن تطبيق رَفيق</h2><p>رَفيق مساحة رقمية تساعد المسلمين على قراءة القرآن الكريم والأذكار والتسبيح والتعرّف إلى مبادئ التجويد.</p><p><b>تصميم وتطوير: المهندسة روان محمد عبد الله</b></p><p class="muted">اللهم اجعل هذا العمل خالصاً لوجهك الكريم، وانفع به عبادك، واجعله صدقة جارية، واكتب لكل من ساهم فيه أجراً لا ينقطع.</p></div>
+<div class="card"><h3>الدول والمجتمعات المسلمة</h3><p class="muted">يضم الاختيار دولاً من مختلف أنحاء العالم، بما فيها دول ذات أغلبية مسلمة ودول تضم أقليات مسلمة كبيرة.</p><div id="countryList" class="muted"></div></div>
+</section>
+</main>
+<div class="footer">رَفيق • اللهم تقبّل واجعل فيه النفع والخير</div>
+<script>
+
+function enterApp(){document.getElementById('splash').classList.add('hidden');localStorage.setItem('rafiq_entered','1')}
+if(localStorage.getItem('rafiq_entered'))document.getElementById('splash').classList.add('hidden');
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const azkar=[
+["أذكار الصباح","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.","مرة واحدة"],
+["أذكار الصباح والمساء","بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.","ثلاث مرات"],
+["سيد الاستغفار","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ...","مرة صباحاً ومساءً"],
+["ذكر جامع","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.","مئة مرة"],
+["التسبيح","سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ.","بعد الصلاة"]
+];
+let zDone=JSON.parse(localStorage.getItem('rafiq_zdone')||'[]');
+const azkarLatin=[
+"Asbahna wa asbahal-mulku lillah, walhamdu lillah, la ilaha illallahu wahdahu la sharika lah.",
+"Bismillahil-ladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa huwas-sami'ul-'alim.",
+"Allahumma anta rabbi la ilaha illa anta, khalaqtani wa ana abduka, wa ana 'ala ahdika wa wa'dika mastata't.",
+"Subhanallahi wa bihamdih.",
+"Subhanallah, walhamdu lillah, wallahu akbar."
+];
+function doneButtonText(){return ({en:'Done',ja:'完了',fr:'Terminé',fa:'انجام شد',bn:'সম্পন্ন',id:'Selesai',tr:'Tamam',ur:'مکمل',ms:'Selesai',zh:'完成',de:'Erledigt',ru:'Готово',sw:'Imekamilika'}[document.getElementById('appLanguage')?.value]||'تم')}
+function renderAzkar(){document.getElementById('azkarList').innerHTML=azkar.map((z,i)=>`<div class="card"><div class="row"><h3>${z[0]}</h3><span class="pill">${z[2]}</span></div><p class="arabic" style="font-size:22px">${z[1]}</p><p dir="ltr" style="text-align:center;color:var(--muted);font-size:14px">${azkarLatin[i]}</p><div class="actions"><button onclick="markZ(${i})">${zDone.includes(i)?'✓ ':''}${doneButtonText()}</button></div></div>`).join('')}
+function markZ(i){zDone=zDone.includes(i)?zDone.filter(x=>x!==i):[...zDone,i];localStorage.setItem('rafiq_zdone',JSON.stringify(zDone));renderAzkar()}
+renderAzkar();
+function countTasbih(){let n=Number(document.getElementById('count').textContent)+1;document.getElementById('count').textContent=n;localStorage.setItem('rafiq_tasbih',n)}
+function resetTasbih(){document.getElementById('count').textContent='0';localStorage.setItem('rafiq_tasbih','0')}
+function updateDhikrPronunciation(){const readings=['Subhan Allah','Alhamdu lillah','Allahu Akbar','Astaghfirullah','La ilaha illallah','Allahumma salli ala Muhammad'];const select=document.getElementById('dhikr');const out=document.getElementById('dhikrPronunciation');if(select&&out)out.textContent=readings[select.selectedIndex]||'';}
+document.getElementById('count').textContent=localStorage.getItem('rafiq_tasbih')||'0';
+updateDhikrPronunciation();
+let audioQueue=[],audioIndex=0,wordHighlightFrame=0,lastHighlightedWord=null,wordTimingRows=[];
+function clearWordHighlight(){
+ document.querySelectorAll('#quranText .word-playing').forEach(w=>w.classList.remove('word-playing'));
+ lastHighlightedWord=null;
+ wordTimingRows=[];
+}
+// تقدير توقيت الكلمات من مدة مقطع القارئ نفسه، لا من تسجيل قارئ آخر.
+// بذلك تتغير السرعة تلقائياً حسب أداء القارئ المختار في كل آية.
+function buildEstimatedWordTimings(){
+ const audio=document.getElementById('audio');
+ const item=audioQueue[audioIndex];
+ wordTimingRows=[];
+ if(!item||item.basmala||!item.ayah||!Number.isFinite(audio.duration)||audio.duration<=0)return;
+ const words=[...document.querySelectorAll('#quran-ayah-'+item.ayah+' .ayah-word')];
+ if(!words.length)return;
+ const weights=words.map(el=>{
+  const t=(el.textContent||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'');
+  // وزن تقريبي لطول الكلمة، مع مساحة أطول للكلمات الأطول.
+  return Math.max(1.2,Array.from(t).length+((el.textContent.match(/[اويى]/g)||[]).length*.45));
+ });
+ const total=weights.reduce((a,b)=>a+b,0);
+ const usable=Math.max(0.2,audio.duration-0.18);
+ let cursor=Math.min(0.12,audio.duration*.04);
+ words.forEach((el,i)=>{
+  const span=usable*(weights[i]/total);
+  wordTimingRows.push({start:cursor,end:cursor+span,element:el});
+  cursor+=span;
+ });
+}
+function highlightCurrentWord(){
+ const audio=document.getElementById('audio');
+ if(!wordTimingRows.length||!Number.isFinite(audio.currentTime))return;
+ const t=audio.currentTime;
+ let lo=0,hi=wordTimingRows.length-1,match=null;
+ while(lo<=hi){const mid=(lo+hi)>>1,row=wordTimingRows[mid];if(t<row.start)hi=mid-1;else if(t>=row.end)lo=mid+1;else{match=row;break;}}
+ const next=match?.element||null;
+ if(next!==lastHighlightedWord){if(lastHighlightedWord)lastHighlightedWord.classList.remove('word-playing');if(next)next.classList.add('word-playing');lastHighlightedWord=next;}
+}
+function runWordHighlight(){
+ cancelAnimationFrame(wordHighlightFrame);
+ const audio=document.getElementById('audio');
+ const tick=()=>{if(audio.paused||audio.ended)return;highlightCurrentWord();wordHighlightFrame=requestAnimationFrame(tick);};
+ highlightCurrentWord();wordHighlightFrame=requestAnimationFrame(tick);
+}
+const quranAudio=document.getElementById('audio');
+quranAudio.addEventListener('play',runWordHighlight);
+quranAudio.addEventListener('loadedmetadata',()=>{buildEstimatedWordTimings();highlightCurrentWord();});
+quranAudio.addEventListener('timeupdate',highlightCurrentWord);
+quranAudio.addEventListener('seeked',highlightCurrentWord);
+quranAudio.addEventListener('pause',()=>cancelAnimationFrame(wordHighlightFrame));
+quranAudio.addEventListener('ended',()=>{
+ cancelAnimationFrame(wordHighlightFrame);
+ if(audioQueue.length>1&&audioIndex<audioQueue.length-1){
+  audioIndex++;quranAudio.src=audioQueue[audioIndex].url;quranAudio.load();
+  quranAudio.play().catch(err=>console.warn('Could not continue ayah audio:',err));
+ }else{clearWordHighlight();}
+});
+const MP3QURAN_API='https://api.mp3quran.net/v4';
+async function mp3quranJson(path){const r=await fetch(MP3QURAN_API+path,{headers:{'Accept':'application/json'},cache:'no-store'});if(!r.ok)throw new Error('MP3Quran API HTTP '+r.status);const j=await r.json();if(!j||!j.data)throw new Error('Invalid MP3Quran response');return j.data;}
+async function getSyncedRecitation(surahNumber){
+ const choice=document.getElementById('reciter')?.value||'Alafasy_128kbps';
+ const query=choice==='Husary_128kbps'?'hussary':choice==='Minshawy_Murattal_128kbps'?'minshawi':'mishary alafasy';
+ const found=await mp3quranJson('/reciters?q='+encodeURIComponent(query));
+ const reciter=(Array.isArray(found)?found:[]).find(x=>x.code||x.slug);
+ if(!reciter)throw new Error('لم يُعثر على القارئ في مصدر التوقيتات');
+ const reciterCode=reciter.code||reciter.slug;
+ const list=await mp3quranJson('/recitations?reciter='+encodeURIComponent(reciterCode)+'&all=true');
+ const recitations=Array.isArray(list)?list:(list.items||[]);
+ // لا نختار تسجيلاً لمجرد توفر توقيت الآيات؛ نحتاج توقيت الكلمات لنضمن تطابق التلوين.
+ const edition=recitations.find(x=>x.code&&(x.has_word_timings===true||x.timings?.includes('word')));
+ if(!edition)throw new Error('لا تتوفر توقيتات كلمات لهذا التسجيل');
+ const code=edition.code;
+ const [surah,timings]=await Promise.all([
+  mp3quranJson('/recitations/'+code+'/surahs/'+surahNumber),
+  mp3quranJson('/recitations/'+code+'/surahs/'+surahNumber+'/word-timings?include=text&estimate=false')
+ ]);
+ const url=surah.files?.original?.url;
+ const rows=(timings.words||[]).map(normalizeTimingRow).filter(x=>Number.isFinite(x.ayah)&&Number.isFinite(x.word)&&Number.isFinite(x.start)&&Number.isFinite(x.end)&&x.end>x.start).sort((a,b)=>a.start-b.start||a.end-b.end);
+ if(!url||!rows.length)throw new Error('ملف الصوت أو توقيت الكلمات غير متوفر');
+ return {url,rows};
+}
+
+
+
+const names=[
+"اللَّه","الرَّحْمَن","الرَّحِيم","الْمَلِك","الْقُدُّوس","السَّلَام","الْمُؤْمِن","الْمُهَيْمِن","الْعَزِيز","الْجَبَّار","الْمُتَكَبِّر",
+"الْخَالِق","الْبَارِئ","الْمُصَوِّر","الْغَفَّار","الْقَهَّار","الْوَهَّاب","الرَّزَّاق","الْفَتَّاح","الْعَلِيم","الْقَابِض",
+"الْبَاسِط","الْخَافِض","الرَّافِع","الْمُعِزُّ","الْمُذِلُّ","السَّمِيع","الْبَصِير","الْحَكَم","الْعَدْل","اللَّطِيف",
+"الْخَبِير","الْحَلِيم","الْعَظِيم","الْغَفُور","الشَّكُور","الْعَلِيُّ","الْكَبِير","الْحَفِيظ","الْمُقِيت","الْحَسِيب",
+"الْجَلِيل","الْكَرِيم","الرَّقِيب","الْمُجِيب","الْوَاسِع","الْحَكِيم","الْوَدُود","الْمَجِيد","الْبَاعِث","الشَّهِيد",
+"الْحَقُّ","الْوَكِيل","الْقَوِيُّ","الْمَتِين","الْوَلِيُّ","الْحَمِيد","الْمُحْصِي","الْمُبْدِئ","الْمُعِيد","الْمُحْيِي",
+"الْمُمِيت","الْحَيُّ","الْقَيُّوم","الْوَاجِد","الْمَاجِد","الْوَاحِد","الصَّمَد","الْقَادِر","الْمُقْتَدِر","الْمُقَدِّم",
+"الْمُؤَخِّر","الْأَوَّل","الْآخِر","الظَّاهِر","الْبَاطِن","الْوَالِي","الْمُتَعَالِي","الْبَرُّ","التَّوَّاب","الْمُنْتَقِم",
+"الْعَفُوُّ","الرَّؤُوف","مَالِكُ الْمُلْكِ","ذُو الْجَلَالِ وَالْإِكْرَامِ","الْمُقْسِط","الْجَامِع","الْغَنِيُّ","الْمُغْنِي","الْمَانِع","الضَّارُّ",
+"النَّافِع","النُّور","الْهَادِي","الْبَدِيع","الْبَاقِي","الْوَارِث","الرَّشِيد","الصَّبُور"];
+document.getElementById('namesGrid').innerHTML=names.map(n=>`<div class="tile" style="text-align:center;min-height:64px"><b>${n}</b></div>`).join('');
+const QURAN_API_BASES=[
+ 'https://api.alquran.cloud/v1',
+ 'https://alquran.api.islamic.network/v1',
+ 'https://alquran.api.alislam.ru/v1'
+];
+async function quranApiJson(path){
+ let lastError=null;
+ for(const base of QURAN_API_BASES){
+  try{
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),12000);
+   let response;
+   try{response=await fetch(base+path,{method:'GET',mode:'cors',cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}})}
+   finally{clearTimeout(timeout)}
+   if(!response.ok)throw new Error('HTTP '+response.status+' from '+base);
+   const data=await response.json();
+   if(!data||data.code!==200||!data.data)throw new Error('Invalid API response from '+base);
+   return data;
+  }catch(error){lastError=error;console.warn('Quran API host failed:',base,error)}
+ }
+ throw lastError||new Error('All Quran API hosts failed');
+}
+function fillFallbackSurahOptions(select){
+ const names=['الفَاتِحَة','البَقَرَة','آل عِمْرَان','النِّسَاء','المَائِدَة','الأَنْعَام','الأَعْرَاف','الأَنْفَال','التَّوْبَة','يُونُس','هُود','يُوسُف','الرَّعْد','إِبْرَاهِيم','الحِجْر','النَّحْل','الإِسْرَاء','الكَهْف','مَرْيَم','طَه','الأَنْبِيَاء','الحَجّ','المُؤْمِنُون','النُّور','الفُرْقَان','الشُّعَرَاء','النَّمْل','القَصَص','العَنْكَبُوت','الرُّوم','لُقْمَان','السَّجْدَة','الأَحْزَاب','سَبَأ','فَاطِر','يس','الصَّافَّات','ص','الزُّمَر','غَافِر','فُصِّلَت','الشُّورَى','الزُّخْرُف','الدُّخَان','الجَاثِيَة','الأَحْقَاف','مُحَمَّد','الفَتْح','الحُجُرَات','ق','الذَّارِيَات','الطُّور','النَّجْم','القَمَر','الرَّحْمَن','الوَاقِعَة','الحَدِيد','المُجَادِلَة','الحَشْر','المُمْتَحَنَة','الصَّفّ','الجُمُعَة','المُنَافِقُون','التَّغَابُن','الطَّلَاق','التَّحْرِيم','المُلْك','القَلَم','الحَاقَّة','المَعَارِج','نُوح','الجِنّ','المُزَّمِّل','المُدَّثِّر','القِيَامَة','الإِنْسَان','المُرْسَلَات','النَّبَأ','النَّازِعَات','عَبَس','التَّكْوِير','الانْفِطَار','المُطَفِّفِين','الانْشِقَاق','البُرُوج','الطَّارِق','الأَعْلَى','الغَاشِيَة','الفَجْر','البَلَد','الشَّمْس','اللَّيْل','الضُّحَى','الشَّرْح','التِّين','العَلَق','القَدْر','البَيِّنَة','الزَّلْزَلَة','العَادِيَات','القَارِعَة','التَّكَاثُر','العَصْر','الهُمَزَة','الفِيل','قُرَيْش','المَاعُون','الكَوْثَر','الكَافِرُون','النَّصْر','المَسَد','الإِخْلَاص','الفَلَق','النَّاس'];
+ select.innerHTML='';names.forEach((name,i)=>{const o=document.createElement('option');o.value=String(i+1);o.textContent=(i+1)+'. '+name;select.appendChild(o)});
+}
+async function initQuran(){
+ const select=document.getElementById('surahSelect');
+ try{
+  const j=await quranApiJson('/surah');
+  select.innerHTML='';
+  j.data.forEach(x=>{const o=document.createElement('option');o.value=x.number;o.textContent=x.number+'. '+x.name+' — '+x.englishName;select.appendChild(o)});
+ }catch(error){
+  console.error('Could not load surah index; using built-in list:',error);
+  fillFallbackSurahOptions(select);
+ }
+ select.value='1';
+ loadSurah();
+}
+async function loadSurah(){
+ let n=document.getElementById('surahSelect').value;if(!n)return;
+ let box=document.getElementById('quranText');box.textContent='جارٍ تحميل السورة...';
+ const esc=(v)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ try{
+  // Required request: Quran text only. Optional audio/transliteration must never block the ayahs.
+  const j=await quranApiJson('/surah/'+n+'/quran-uthmani');
+  if(!Array.isArray(j.data.ayahs))throw Error('استجابة غير صالحة من مصدر القرآن');
+
+  const basmalaWords=['بسم','الله','الرحمن','الرحيم'];
+  const normalizeArabic=(value)=>String(value).normalize('NFD').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').trim();
+  const isTawbah=Number(n)===9;
+  const isFatiha=Number(n)===1;
+  const firstText=(j.data.ayahs[0]?.text||'').trim();
+  const firstWords=firstText.split(/\s+/);
+  const startsWithBasmala=firstWords.length>=4 && basmalaWords.every((w,i)=>normalizeArabic(firstWords[i])===normalizeArabic(w));
+  // Al-Fatiha contains the basmala as ayah 1. Other surahs display it separately,
+  // except At-Tawbah (surah 9), which must have no opening basmala.
+  const hasSeparateBasmala=!isFatiha&&!isTawbah;
+  const openingBasmala=startsWithBasmala?firstWords.slice(0,4).join(' '):'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+
+  box.innerHTML='<h3 style="text-align:center">'+esc(j.data.name)+'</h3>'+
+   (hasSeparateBasmala?'<div id="quran-basmala" class="arabic" lang="ar" dir="rtl">'+openingBasmala.split(/\s+/).map((w,k)=>`<span class="ayah-word" data-word="${k+1}">${esc(w)}</span>`).join(' ')+'</div><div class="latin-translit" lang="en" dir="ltr">Bismillahir-Rahmanir-Raheem</div>':'')+
+   j.data.ayahs.map((a,i)=>{
+    const removedBasmala=(i===0&&hasSeparateBasmala&&startsWithBasmala);
+    const displayText=removedBasmala?firstWords.slice(4).join(' '):a.text.trim();
+    const offset=removedBasmala?4:0;
+    return `<div class="ayah" id="quran-ayah-${i+1}"><div class="arabic" lang="ar" dir="rtl">${displayText.split(/\s+/).filter(Boolean).map((w,k)=>`<span class="ayah-word" data-word="${k+1+offset}">${esc(w)}</span>`).join(' ')} <span class="pill">${a.numberInSurah}</span></div><div class="latin-translit" lang="en" dir="ltr" data-translit-index="${i}"></div></div>`;
+   }).join('');
+
+  document.getElementById('surahCompleteness').dataset.loadedCount=j.data.ayahs.length+' / '+j.data.numberOfAyahs;const sl=document.getElementById('appLanguage')?.value||'ar';document.getElementById('surahCompleteness').textContent=({ar:'عدد الآيات المحمّلة: ',en:'Ayahs loaded: ',fr:'Versets chargés : ',fa:'آیات بارگیری‌شده: ',bn:'লোড হওয়া আয়াত: ',id:'Ayat dimuat: ',tr:'Yüklenen ayetler: ',ur:'لوڈ شدہ آیات: ',ms:'Ayat dimuatkan: ',zh:'已加载经文：',de:'Geladene Verse: ',ru:'Загружено аятов: ',sw:'Aya zilizopakiwa: '}[sl]||'Ayahs loaded: ')+document.getElementById('surahCompleteness').dataset.loadedCount;
+  audioQueue=[];audioIndex=0;wordTimingRows=[];
+  const audio=document.getElementById('audio');audio.pause();audio.removeAttribute('src');audio.load();
+  clearWordHighlight();
+
+  // Optional requests run after the Arabic ayahs are already visible.
+  quranApiJson('/surah/'+n+'/en.transliteration')
+   .then(data=>{
+    if(Number(document.getElementById('surahSelect').value)!==Number(n))return;
+    data.data.ayahs.forEach((a,i)=>{
+     const el=box.querySelector('[data-translit-index="'+i+'"]');
+     if(el)el.textContent=(a.text||'').trim();
+    });
+   }).catch(()=>{});
+
+  // الصوت وتقدير التوقيت مأخوذان من القارئ نفسه؛ لا نخلط توقيتات MP3Quran مع تسجيل AlQuran Cloud.
+  const edition=({
+   Alafasy_128kbps:'ar.alafasy',
+   Husary_128kbps:'ar.husary',
+   Minshawy_Murattal_128kbps:'ar.minshawi'
+  }[document.getElementById('reciter')?.value]||'ar.alafasy');
+  const audioData=await quranApiJson('/surah/'+n+'/'+edition);
+  if(Number(document.getElementById('surahSelect').value)!==Number(n))return;
+  const ayahItems=(audioData.data?.ayahs||[]).map((a,i)=>({url:a.audio,ayah:i+1,basmala:false})).filter(item=>item.url);
+  if(!ayahItems.length)throw new Error('لم يرجع مصدر الصوت روابط صوتية لهذه السورة');
+  // البسملة تُسمع من التسجيل الأصلي للقارئ نفسه في بداية كل السور، عدا الفاتحة (بسملتها آية) والتوبة.
+  let opening=[];
+  if(Number(n)!==1&&Number(n)!==9){
+   const fatihaAudio=await quranApiJson('/surah/1/'+edition);
+   const basmalaUrl=fatihaAudio.data?.ayahs?.[0]?.audio;
+   if(basmalaUrl)opening=[{url:basmalaUrl,ayah:null,basmala:true}];
+  }
+  if(Number(document.getElementById('surahSelect').value)!==Number(n))return;
+  audioQueue=[...opening,...ayahItems];
+  audioIndex=0;
+  clearWordHighlight();
+  audio.src=audioQueue[0].url;
+  audio.load();
+
+ }catch(e){
+  box.textContent=({en:'Unable to load the surah from available Quran sources. Open the file in Chrome with an internet connection and try again.',fr:'Impossible de charger la sourate depuis les sources disponibles. Ouvrez le fichier dans Chrome avec une connexion Internet et réessayez.',fa:'بارگیری سوره از منابع موجود ممکن نشد. فایل را با اتصال اینترنت در Chrome باز کنید و دوباره تلاش کنید.',bn:'উপলভ্য কুরআন উৎস থেকে সূরা লোড করা যায়নি। ইন্টারনেট সংযোগসহ Chrome-এ ফাইলটি খুলে আবার চেষ্টা করুন।',id:'Surah tidak dapat dimuat dari sumber yang tersedia. Buka file di Chrome dengan koneksi internet lalu coba lagi.',tr:'Sure mevcut Kur’an kaynaklarından yüklenemedi. Dosyayı internet bağlantısıyla Chrome’da açıp tekrar deneyin.',ur:'دستیاب قرآنی ذرائع سے سورت لوڈ نہیں ہو سکی۔ انٹرنیٹ کے ساتھ Chrome میں فائل کھول کر دوبارہ کوشش کریں۔',ms:'Surah tidak dapat dimuatkan daripada sumber yang tersedia. Buka fail dalam Chrome dengan sambungan Internet dan cuba lagi.',zh:'无法从可用的古兰经来源加载章节。请在联网的 Chrome 中打开文件后重试。',de:'Die Sure konnte nicht geladen werden. Öffne die Datei mit Internetverbindung in Chrome und versuche es erneut.',ru:'Не удалось загрузить суру из доступных источников. Откройте файл в Chrome с подключением к интернету и попробуйте снова.',sw:'Imeshindikana kupakia sura kutoka vyanzo vilivyopo. Fungua faili katika Chrome ukiwa na intaneti kisha ujaribu tena.'}[document.getElementById('appLanguage')?.value]||'تعذّر تحميل السورة من مصادر القرآن المتاحة. تحققي من الاتصال وحاولي مجدداً.');
+  console.error('Quran loading error:',e);
+ }
+}
+initQuran();
+document.getElementById('reciter')?.addEventListener('change',()=>{if(document.getElementById('surahSelect')?.value)loadSurah();});
+function updateHijriDate(){
+ const now=new Date(); let formatted='';
+ try{const L={ar:'ar-SA',en:'en-US',fr:'fr-FR',fa:'fa-IR',bn:'bn-BD',id:'id-ID',tr:'tr-TR',ur:'ur-PK',ms:'ms-MY',zh:'zh-CN',de:'de-DE',ru:'ru-RU',sw:'sw-KE'}[document.getElementById('appLanguage')?.value||'ar']||'en-US';formatted=new Intl.DateTimeFormat(L+'-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now);}
+ catch(e){try{formatted=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(now);}catch(err){formatted='تعذر عرض التاريخ الهجري على هذا الجهاز';}}
+ const full=document.getElementById('hijriFull'), pill=document.getElementById('hijri'), home=document.getElementById('homeHijri'), splash=document.getElementById('splashHijri');
+ // بعض إعدادات Intl تضيف رمز السنة الهجرية (هـ) تلقائياً؛ احذفه قبل الإضافة كي يظهر مرة واحدة فقط.
+ formatted=formatted.replace(/[\s،,]*هـ\.?$/,'').trim();
+ if(full)full.textContent=formatted+' هـ'; if(pill)pill.textContent=formatted+' هـ'; if(home)home.textContent=formatted+' هـ'; if(splash)splash.textContent=formatted+' هـ';
+}
+updateHijriDate();
+
+// لا يعرض التطبيق تفسيراً أو شرحاً لمعاني الكلمات أو الأذكار أو الأسماء الحسنى.
+
+// تشغيل آيات السورة بالتتابع؛ يتم تمييز الكلمات بالتتابع كتقدير زمني أثناء صوت الآية.
+async function playFullSurah(){
+ if(!audioQueue.length){alert('لسّا عم يتحمّل صوت السورة. انتظري لحظات ثم حاولي مجدداً.');return;}
+ audioIndex=0;clearWordHighlight();const a=document.getElementById('audio');
+ try{
+  a.pause();
+  a.src=audioQueue[0].url;
+  a.load();
+  await a.play();
+ }catch(e){
+  console.error('Audio playback failed:',e);
+  alert('تعذّر تشغيل الصوت. تأكدي من اتصال الإنترنت ومن أن صوت الوسائط مرفوع.');
+ }
+}
+
+const languageSelect=document.getElementById('appLanguage');
+const UI_SOURCE=["الوضع الليلي", "تثبيت رفيق", "الرئيسية", "القرآن", "الأذكار", "السبحة", "التاريخ الهجري", "التجويد", "أسماء الله", "عن التطبيق", "أهلاً بك في رَفيق", "اجعل يومك عامراً بذكر الله", "آية، وذكر، وخطوة خير كل يوم.", "إعداد: المهندسة روان محمد عبد الله", "عرض التاريخ الهجري", "ماذا تريد أن تفعل اليوم؟", "القرآن الكريم", "السور والاستماع", "أذكار يومية", "تسبيحك اليومي", "التاريخ الإسلامي اليوم", "تعلم التجويد", "أحكام وأمثلة", "أسماء الله الحسنى", "تعرّف إلى الأسماء", "وردك اليومي", "اجعل لك وقتاً ثابتاً للقرآن والذكر، ولو قليلاً.", "0 من 3 إنجازات", "أنجزت ورداً", "القارئ الصوتي", "افتح السورة", "▶ تشغيل السورة كاملة", "اختَر سورة ثم اضغط «افتح السورة».", "نص القرآن بالرسم العثماني من إصدار quran-uthmani عبر AlQuran Cloud، يُعرض كما يرد من المصدر دون تعديل. للمراجعة المرجعية لنص الرسم العثماني المُدقّق:", "مشروع تنزيل (Tanzil)", "التلاوة الصوتية من القارئ المختار. يلزم اتصال بالإنترنت للتحميل والتشغيل.", "اضغط «تم» بعد قراءة الذكر لمتابعة وردك.", "السبحة الإلكترونية", "اختر الذكر", "اضغط للتسبيح", "الهدف:", "سبّح", "تصفير", "جارٍ عرض التاريخ...", "التاريخ حسب التقويم الهجري المحسوب على الجهاز.", "مبادئ التجويد", "أسماء الله الحسنى — عرض الأسماء دون شروح أو معانٍ مضافة.", "عن تطبيق رَفيق", "رَفيق مساحة رقمية تساعد المسلمين على قراءة القرآن الكريم والأذكار والتسبيح والتعرّف إلى مبادئ التجويد.", "تصميم وتطوير: المهندسة روان محمد عبد الله", "الدول والمجتمعات المسلمة", "يضم الاختيار دولاً من مختلف أنحاء العالم، بما فيها دول ذات أغلبية مسلمة ودول تضم أقليات مسلمة كبيرة.", "رَفيق • اللهم تقبّل واجعل فيه النفع والخير", "ابدأ", "التقويم الهجري", "صدقة جارية", "اللهم اجعل هذا العمل خالصاً لوجهك الكريم، وانفع به المسلمين في كل مكان."];
+const UI_TRANSLATIONS={"en": ["Dark mode", "Install Rafiq", "Home", "Quran", "Adhkar", "Tasbih", "Hijri date", "Tajweed", "Names of Allah", "About", "Welcome to Rafiq", "Fill your day with the remembrance of Allah", "A verse, a remembrance, and a good deed every day.", "Prepared by: Engineer Rawan Mohammad Abdullah", "View Hijri date", "What would you like to do today?", "The Holy Quran", "Surahs and listening", "Daily adhkar", "Daily tasbih", "Today’s Islamic date", "Learn Tajweed", "Rules and examples", "The Most Beautiful Names of Allah", "Explore the names", "Your daily wird", "Set aside a regular time for Quran and remembrance, even if brief.", "0 of 3 completed", "I completed a wird", "Reciter", "Open surah", "▶ Play the full surah", "Choose a surah, then tap “Open surah”.", "Quran text in Uthmani script from quran-uthmani via AlQuran Cloud, displayed unchanged. Reference for verified Uthmani text:", "Tanzil Project", "Recitation audio is provided by the selected reciter. Internet is required to load and play.", "Tap “Done” after reading each remembrance to track your wird.", "Digital prayer beads", "Choose a remembrance", "Tap to count", "Goal:", "Count", "Reset", "Loading date...", "Date according to the Hijri calendar calculated on this device.", "Tajweed principles", "The Most Beautiful Names of Allah — names are displayed without added explanations or meanings.", "About Rafiq", "Rafiq is a digital space that helps Muslims read the Quran, remember Allah, use tasbih, and learn the basics of Tajweed.", "Designed and developed by: Engineer Rawan Mohammad Abdullah", "Muslim countries and communities", "The selection includes countries from around the world, including Muslim-majority countries and countries with large Muslim minorities.", "Rafiq • O Allah, accept it and make it beneficial.", "Start", "Hijri calendar", "Ongoing charity", "O Allah, make this work sincere for Your sake and beneficial to Muslims everywhere."], "fr": ["Mode nuit", "Installer Rafiq", "Accueil", "Coran", "Invocations", "Chapelet", "Date hégirienne", "Tajwid", "Noms d’Allah", "À propos", "Bienvenue dans Rafiq", "Remplissez votre journée du souvenir d’Allah", "Un verset, une invocation et une bonne action chaque jour.", "Préparé par : l’ingénieure Rawan Mohammad Abdullah", "Voir la date hégirienne", "Que souhaitez-vous faire aujourd’hui ?", "Le Saint Coran", "Sourates et écoute", "Invocations quotidiennes", "Chapelet quotidien", "Date islamique du jour", "Apprendre le tajwid", "Règles et exemples", "Les plus beaux noms d’Allah", "Découvrir les noms", "Votre wird quotidien", "Réservez un moment régulier au Coran et au rappel, même bref.", "0 sur 3 accomplis", "J’ai terminé mon wird", "Récitateur", "Ouvrir la sourate", "▶ Lire toute la sourate", "Choisissez une sourate, puis appuyez sur « Ouvrir la sourate ».", "Texte coranique en écriture uthmanienne provenant de quran-uthmani via AlQuran Cloud, conservé tel que fourni par la source. Référence :", "Projet Tanzil", "La récitation audio est fournie par le récitateur choisi. Internet est nécessaire pour le chargement et la lecture.", "Appuyez sur « Terminé » après chaque invocation pour suivre votre wird.", "Chapelet électronique", "Choisir une invocation", "Appuyez pour compter", "Objectif :", "Compter", "Réinitialiser", "Chargement de la date...", "Date selon le calendrier hégirien calculé sur cet appareil.", "Principes du tajwid", "Les plus beaux noms d’Allah — les noms sont affichés sans explications ni significations ajoutées.", "À propos de Rafiq", "Rafiq est un espace numérique qui aide les musulmans à lire le Coran, à faire des invocations, à utiliser le chapelet et à découvrir les bases du tajwid.", "Conception et développement : l’ingénieure Rawan Mohammad Abdullah", "Pays et communautés musulmanes", "La sélection comprend des pays du monde entier, notamment des pays à majorité musulmane et des pays comptant d’importantes minorités musulmanes.", "Rafiq • Ô Allah, accepte cette œuvre et rends-la bénéfique.", "Commencer", "Calendrier hégirien", "Aumône continue", "Ô Allah, rends cette œuvre sincère pour Toi et utile aux musulmans partout dans le monde."], "fa": ["حالت شب", "نصب رفیق", "خانه", "قرآن", "اذکار", "تسبیح", "تاریخ هجری", "تجوید", "نام\u200cهای خدا", "درباره", "به رفیق خوش آمدید", "روز خود را با یاد خدا پربرکت کنید", "هر روز یک آیه، یک ذکر و یک کار نیک.", "تهیه\u200cشده توسط: مهندس روان محمد عبدالله", "نمایش تاریخ هجری", "امروز چه کاری می\u200cخواهید انجام دهید؟", "قرآن کریم", "سوره\u200cها و شنیدن تلاوت", "اذکار روزانه", "تسبیح روزانه", "تاریخ اسلامی امروز", "آموزش تجوید", "احکام و نمونه\u200cها", "نام\u200cهای نیکوی خدا", "آشنایی با نام\u200cها", "ورد روزانه شما", "زمانی ثابت برای قرآن و ذکر اختصاص دهید، هرچند کوتاه باشد.", "۰ از ۳ انجام شده", "وردی را انجام دادم", "قاری", "باز کردن سوره", "▶ پخش کامل سوره", "یک سوره انتخاب کنید و سپس «باز کردن سوره» را بزنید.", "متن قرآن با رسم عثمانی از quran-uthmani در AlQuran Cloud، بدون تغییر در متن آیات مطابق منبع. مرجع:", "پروژه تنزیل", "صدای تلاوت از قاری انتخاب\u200cشده است. برای بارگیری و پخش، اینترنت لازم است.", "پس از خواندن ذکر، برای ثبت ورد خود «انجام شد» را بزنید.", "تسبیح الکترونیکی", "ذکر را انتخاب کنید", "برای شمارش لمس کنید", "هدف:", "ذکر بگو", "بازنشانی", "در حال نمایش تاریخ...", "تاریخ بر اساس تقویم هجری محاسبه\u200cشده در این دستگاه.", "اصول تجوید", "نام\u200cهای نیکوی خدا — نام\u200cها بدون توضیح یا معنای افزوده نمایش داده می\u200cشوند.", "درباره رفیق", "رفیق فضایی دیجیتال برای کمک به مسلمانان در خواندن قرآن، ذکر، تسبیح و آشنایی با اصول تجوید است.", "طراحی و توسعه: مهندس روان محمد عبدالله", "کشورها و جوامع مسلمان", "این فهرست کشورهایی از سراسر جهان، از جمله کشورهای دارای اکثریت مسلمان و کشورهایی با اقلیت\u200cهای بزرگ مسلمان را در بر می\u200cگیرد.", "رفیق • خدایا بپذیر و آن را سودمند قرار بده.", "شروع", "تقویم هجری", "صدقه جاریه", "خدایا این کار را خالص برای خودت قرار بده و آن را در هر جا برای مسلمانان سودمند گردان."], "bn": ["ডার্ক মোড", "রফিক ইনস্টল করুন", "হোম", "কুরআন", "যিকির", "তাসবিহ", "হিজরি তারিখ", "তাজবিদ", "আল্লাহর নাম", "সম্পর্কে", "রফিকে আপনাকে স্বাগতম", "আল্লাহর স্মরণে আপনার দিনটি ভরিয়ে তুলুন", "প্রতিদিন একটি আয়াত, একটি যিকির এবং একটি ভালো কাজ।", "প্রস্তুত করেছেন: প্রকৌশলী রাওয়ান মুহাম্মদ আবদুল্লাহ", "হিজরি তারিখ দেখুন", "আজ আপনি কী করতে চান?", "পবিত্র কুরআন", "সূরা ও তিলাওয়াত", "দৈনিক যিকির", "দৈনিক তাসবিহ", "আজকের ইসলামি তারিখ", "তাজবিদ শিখুন", "নিয়ম ও উদাহরণ", "আল্লাহর সুন্দর নামসমূহ", "নামগুলো জানুন", "আপনার দৈনিক ওয়ার্দ", "কুরআন ও যিকিরের জন্য প্রতিদিন কিছু নির্দিষ্ট সময় রাখুন।", "৩টির মধ্যে ০টি সম্পন্ন", "ওয়ার্দ সম্পন্ন করেছি", "কারি", "সূরা খুলুন", "▶ সম্পূর্ণ সূরা চালান", "একটি সূরা বেছে “সূরা খুলুন” চাপুন।", "আল-কুরআন ক্লাউডের quran-uthmani সংস্করণের উসমানি লিপির পাঠ; উৎসের আয়াত অপরিবর্তিত রাখা হয়েছে। সূত্র:", "তানজিল প্রকল্প", "নির্বাচিত কারির তিলাওয়াতের অডিও। চালাতে ইন্টারনেট প্রয়োজন।", "যিকির পড়ার পর আপনার ওয়ার্দ নথিভুক্ত করতে “সম্পন্ন” চাপুন।", "ইলেকট্রনিক তাসবিহ", "যিকির বেছে নিন", "গণনা করতে চাপুন", "লক্ষ্য:", "তাসবিহ", "শূন্য করুন", "তারিখ দেখানো হচ্ছে...", "এই ডিভাইসে গণনা করা হিজরি ক্যালেন্ডার অনুযায়ী তারিখ।", "তাজবিদের মূলনীতি", "আল্লাহর সুন্দর নামসমূহ — অতিরিক্ত ব্যাখ্যা বা অর্থ ছাড়া নামগুলো দেখানো হয়েছে।", "রফিক সম্পর্কে", "রফিক একটি ডিজিটাল স্থান, যা মুসলমানদের কুরআন পড়া, যিকির, তাসবিহ এবং তাজবিদের মূলনীতি শিখতে সহায়তা করে।", "নকশা ও উন্নয়ন: প্রকৌশলী রাওয়ান মুহাম্মদ আবদুল্লাহ", "মুসলিম দেশ ও সম্প্রদায়", "তালিকায় বিশ্বের বিভিন্ন দেশ রয়েছে, যার মধ্যে মুসলিম সংখ্যাগরিষ্ঠ দেশ এবং বৃহৎ মুসলিম সংখ্যালঘু-সমৃদ্ধ দেশও আছে।", "রফিক • হে আল্লাহ, কবুল করুন এবং উপকারী করুন।", "শুরু করুন", "হিজরি ক্যালেন্ডার", "চলমান সদকা", "হে আল্লাহ, এই কাজটি আপনার সন্তুষ্টির জন্য খাঁটি করুন এবং সর্বত্র মুসলমানদের উপকারে দিন।"], "id": ["Mode gelap", "Pasang Rafiq", "Beranda", "Al-Qur’an", "Zikir", "Tasbih", "Tanggal Hijriah", "Tajwid", "Nama Allah", "Tentang", "Selamat datang di Rafiq", "Isi harimu dengan mengingat Allah", "Satu ayat, satu zikir, dan satu kebaikan setiap hari.", "Disiapkan oleh: Insinyur Rawan Mohammad Abdullah", "Lihat tanggal Hijriah", "Apa yang ingin kamu lakukan hari ini?", "Al-Qur’an", "Surah dan mendengarkan", "Zikir harian", "Tasbih harian", "Tanggal Islam hari ini", "Pelajari tajwid", "Aturan dan contoh", "Asmaul Husna", "Kenali nama-namanya", "Wirid harianmu", "Luangkan waktu tetap untuk Al-Qur’an dan zikir, meski sebentar.", "0 dari 3 selesai", "Saya menyelesaikan wirid", "Qari", "Buka surah", "▶ Putar seluruh surah", "Pilih surah, lalu tekan “Buka surah”.", "Teks Al-Qur’an dengan aksara Utsmani dari quran-uthmani melalui AlQuran Cloud, dipertahankan sesuai sumber. Referensi:", "Proyek Tanzil", "Audio tilawah dari qari yang dipilih. Internet diperlukan untuk memuat dan memutar.", "Tekan “Selesai” setelah membaca zikir untuk mencatat wiridmu.", "Tasbih elektronik", "Pilih zikir", "Ketuk untuk menghitung", "Target:", "Bertasbih", "Atur ulang", "Memuat tanggal...", "Tanggal menurut kalender Hijriah yang dihitung pada perangkat ini.", "Dasar-dasar tajwid", "Asmaul Husna — nama ditampilkan tanpa penjelasan atau makna tambahan.", "Tentang Rafiq", "Rafiq adalah ruang digital yang membantu umat Islam membaca Al-Qur’an, berzikir, bertasbih, dan mengenal dasar-dasar tajwid.", "Dirancang dan dikembangkan oleh: Insinyur Rawan Mohammad Abdullah", "Negara dan komunitas Muslim", "Pilihan ini mencakup negara di seluruh dunia, termasuk negara mayoritas Muslim dan negara dengan minoritas Muslim yang besar.", "Rafiq • Ya Allah, terimalah dan jadikan bermanfaat.", "Mulai", "Kalender Hijriah", "Sedekah jariyah", "Ya Allah, jadikan amal ini ikhlas karena-Mu dan bermanfaat bagi umat Islam di mana pun."], "tr": ["Karanlık mod", "Rafiq’ı yükle", "Ana sayfa", "Kur’an", "Zikirler", "Tesbih", "Hicri tarih", "Tecvid", "Allah’ın isimleri", "Hakkında", "Rafiq’e hoş geldiniz", "Gününüzü Allah’ı anarak güzelleştirin", "Her gün bir ayet, bir zikir ve bir iyilik.", "Hazırlayan: Mühendis Rawan Mohammad Abdullah", "Hicri tarihi göster", "Bugün ne yapmak istersiniz?", "Kur’an-ı Kerim", "Sureler ve dinleme", "Günlük zikirler", "Günlük tesbih", "Bugünün İslami tarihi", "Tecvid öğren", "Kurallar ve örnekler", "Allah’ın güzel isimleri", "İsimleri keşfet", "Günlük virdiniz", "Kur’an ve zikir için düzenli zaman ayırın.", "3 işten 0 tamamlandı", "Virdimi tamamladım", "Kâri", "Sureyi aç", "▶ Sureyi tamamen oynat", "Bir sure seçin ve “Sureyi aç” düğmesine basın.", "AlQuran Cloud üzerinden quran-uthmani Osmanlı yazısı; ayet metni kaynaktaki gibi korunur. Kaynak:", "Tanzil Projesi", "Tilavet sesi seçilen kariden gelir. Yükleme ve oynatma için internet gerekir.", "Zikri okuduktan sonra virdinizi kaydetmek için “Tamam”a basın.", "Elektronik tesbih", "Zikri seç", "Saymak için dokun", "Hedef:", "Tesbih çek", "Sıfırla", "Tarih yükleniyor...", "Bu cihazda hesaplanan Hicri takvime göre tarih.", "Tecvidin temelleri", "Allah’ın güzel isimleri — isimler ek açıklama veya anlam olmadan gösterilir.", "Rafiq hakkında", "Rafiq, Müslümanların Kur’an okumasına, zikir çekmesine, tesbih kullanmasına ve tecvidin temellerini öğrenmesine yardımcı olan dijital bir alandır.", "Tasarım ve geliştirme: Mühendis Rawan Mohammad Abdullah", "Müslüman ülkeler ve topluluklar", "Seçim, Müslüman çoğunluklu ve büyük Müslüman azınlıklara sahip ülkeler dâhil, dünyanın farklı ülkelerini kapsar.", "Rafiq • Allah’ım kabul et ve faydalı kıl.", "Başla", "Hicri takvim", "Sadaka-i cariye", "Allah’ım, bu işi yalnızca Senin rızan için samimi ve Müslümanlara faydalı kıl."]};
+UI_TRANSLATIONS.ur=['رات کا موڈ','رفیق انسٹال کریں','صفحۂ اول','قرآن','اذکار','تسبیح','ہجری تاریخ','تجوید','اللہ کے نام','تعارف','رفیق میں خوش آمدید','اپنے دن کو اللہ کے ذکر سے آباد کریں','ہر روز ایک آیت، ایک ذکر اور ایک نیکی۔','تیار کردہ: انجینئر روان محمد عبداللہ','ہجری تاریخ دیکھیں','آج آپ کیا کرنا چاہتے ہیں؟','قرآن کریم','سورتیں اور سماعت','روزانہ کے اذکار','روزانہ کی تسبیح','آج کی اسلامی تاریخ','تجوید سیکھیں','احکام اور مثالیں','اللہ کے خوبصورت نام','ناموں سے واقف ہوں','آپ کا روزانہ ورد','قرآن اور ذکر کے لیے روزانہ کچھ وقت مقرر کریں، چاہے تھوڑا ہو۔','۳ میں سے ۰ مکمل','میں نے ورد مکمل کیا','قاری','سورت کھولیں','▶ پوری سورت چلائیں','ایک سورت منتخب کریں، پھر «سورت کھولیں» دبائیں۔','قرآن کا عثمانی رسم الخط والا متن quran-uthmani سے AlQuran Cloud کے ذریعے؛ آیات کا متن ماخذ کے مطابق محفوظ ہے۔ حوالہ:','تنزیل منصوبہ','تلاوت کی آواز منتخب قاری کی ہے۔ لوڈ اور چلانے کے لیے انٹرنیٹ درکار ہے۔','ذکر پڑھنے کے بعد اپنا ورد درج کرنے کے لیے «مکمل» دبائیں۔','الیکٹرانک تسبیح','ذکر منتخب کریں','گننے کے لیے دبائیں','ہدف:','تسبیح کریں','صفر کریں','تاریخ دکھائی جا رہی ہے...','اس آلے پر حساب کیے گئے ہجری کیلنڈر کے مطابق تاریخ۔','تجوید کے اصول','اللہ کے خوبصورت نام — نام بغیر کسی اضافی وضاحت یا معنی کے دکھائے گئے ہیں۔','رفیق کے بارے میں','رفیق ایک ڈیجیٹل جگہ ہے جو مسلمانوں کو قرآن پڑھنے، اذکار، تسبیح اور تجوید کے بنیادی اصول سیکھنے میں مدد دیتی ہے۔','ڈیزائن اور تیاری: انجینئر روان محمد عبداللہ','مسلم ممالک اور معاشرے','اس انتخاب میں دنیا بھر کے ممالک شامل ہیں، جن میں مسلم اکثریتی ممالک اور بڑی مسلم اقلیتوں والے ممالک بھی شامل ہیں۔','رفیق • اے اللہ قبول فرما اور اسے نفع بخش بنا۔','شروع کریں','ہجری کیلنڈر','صدقۂ جاریہ','اے اللہ اس کام کو اپنی رضا کے لیے خالص اور ہر جگہ مسلمانوں کے لیے فائدہ مند بنا۔'];
+UI_TRANSLATIONS.ms=['Mod gelap','Pasang Rafiq','Utama','Al-Quran','Zikir','Tasbih','Tarikh Hijri','Tajwid','Nama Allah','Tentang','Selamat datang ke Rafiq','Penuhi hari anda dengan mengingati Allah','Satu ayat, satu zikir dan satu kebaikan setiap hari.','Disediakan oleh: Jurutera Rawan Mohammad Abdullah','Lihat tarikh Hijri','Apakah yang ingin anda lakukan hari ini?','Al-Quran yang mulia','Surah dan pendengaran','Zikir harian','Tasbih harian','Tarikh Islam hari ini','Pelajari tajwid','Hukum dan contoh','Nama-nama Allah yang indah','Kenali nama-nama ini','Wirid harian anda','Luangkan masa tetap untuk al-Quran dan zikir walaupun sebentar.','0 daripada 3 selesai','Saya telah menyelesaikan wirid','Qari','Buka surah','▶ Mainkan seluruh surah','Pilih surah, kemudian tekan “Buka surah”.','Teks al-Quran dalam tulisan Uthmani daripada quran-uthmani melalui AlQuran Cloud, dikekalkan seperti sumber. Rujukan:','Projek Tanzil','Audio bacaan daripada qari yang dipilih. Internet diperlukan untuk memuatkan dan memainkan.','Tekan “Selesai” selepas membaca zikir untuk merekodkan wirid anda.','Tasbih elektronik','Pilih zikir','Tekan untuk mengira','Sasaran:','Bertasbih','Tetapkan semula','Memuatkan tarikh...','Tarikh mengikut kalendar Hijri yang dikira pada peranti ini.','Asas tajwid','Nama-nama Allah yang indah — nama dipaparkan tanpa huraian atau makna tambahan.','Tentang Rafiq','Rafiq ialah ruang digital yang membantu umat Islam membaca al-Quran, berzikir, bertasbih dan mempelajari asas tajwid.','Direka dan dibangunkan oleh: Jurutera Rawan Mohammad Abdullah','Negara dan masyarakat Islam','Pilihan ini merangkumi negara dari seluruh dunia, termasuk negara majoriti Muslim dan negara dengan minoriti Muslim yang besar.','Rafiq • Ya Allah, terimalah dan jadikannya bermanfaat.','Mula','Kalendar Hijri','Sedekah jariah','Ya Allah, jadikan amalan ini ikhlas kerana-Mu dan bermanfaat kepada umat Islam di seluruh dunia.'];
+UI_TRANSLATIONS.zh=['夜间模式','安装 Rafiq','首页','古兰经','祈祷词','念珠','伊斯兰历日期','诵读规则','真主的尊名','关于','欢迎使用 Rafiq','让你的一天充满对真主的纪念','每天一节经文、一段祈念和一件善事。','制作：工程师 Rawan Mohammad Abdullah','查看伊斯兰历日期','今天你想做什么？','尊贵的古兰经','章节与聆听','每日祈念','每日念珠','今日伊斯兰日期','学习诵读规则','规则与示例','真主最美的尊名','了解这些尊名','你的每日诵念','每天留出固定时间诵读古兰经和祈念，哪怕时间很短。','已完成 0/3 项','我已完成每日诵念','诵读者','打开章节','▶ 播放完整章节','选择一个章节，然后点击“打开章节”。','来自 AlQuran Cloud 的 quran-uthmani 奥斯曼体古兰经文本，保持源文本不变。经核对的奥斯曼体文本参考：','坦齐勒项目','音频由所选诵读者提供。加载和播放需要互联网。','读完祈念后点击“完成”以记录每日诵念。','电子念珠','选择祈念','点击计数','目标：','计数','重置','正在加载日期...','根据本设备计算的伊斯兰历日期。','诵读规则基础','真主最美的尊名——仅显示尊名，不添加解释或含义。','关于 Rafiq','Rafiq 是一个数字空间，帮助穆斯林阅读古兰经、祈念、使用念珠并了解诵读规则基础。','设计与开发：工程师 Rawan Mohammad Abdullah','穆斯林国家和社群','此列表涵盖世界各地的国家，包括穆斯林占多数的国家以及拥有大量穆斯林少数群体的国家。','Rafiq • 真主啊，求您接受并使其有益。','开始','伊斯兰历','持续施舍','真主啊，求您使这项工作完全为您而做，并造福世界各地的穆斯林。'];
+UI_TRANSLATIONS.de=['Nachtmodus','Rafiq installieren','Startseite','Koran','Bittgebete','Gebetskette','Hidschri-Datum','Tadschwīd','Allahs Namen','Über','Willkommen bei Rafiq','Fülle deinen Tag mit dem Gedenken an Allah','Jeden Tag ein Vers, ein Gedenken und eine gute Tat.','Erstellt von: Ingenieurin Rawan Mohammad Abdullah','Hidschri-Datum anzeigen','Was möchtest du heute tun?','Der edle Koran','Suren und Anhören','Tägliche Bittgebete','Täglicher Tasbih','Heutiges islamisches Datum','Tadschwīd lernen','Regeln und Beispiele','Die schönsten Namen Allahs','Die Namen kennenlernen','Dein täglicher Wird','Nimm dir regelmäßig Zeit für Koran und Gedenken, auch wenn es nur kurz ist.','0 von 3 erledigt','Ich habe meinen Wird erledigt','Rezitator','Sure öffnen','▶ Ganze Sure abspielen','Wähle eine Sure und tippe dann auf „Sure öffnen“.','Korantext in uthmanischer Schrift aus quran-uthmani über AlQuran Cloud; der Vers-Text bleibt wie in der Quelle. Referenz:','Tanzil-Projekt','Die Rezitation stammt vom ausgewählten Rezitator. Zum Laden und Abspielen ist Internet erforderlich.','Tippe nach dem Lesen des Gedenkens auf „Erledigt“, um deinen Wird zu erfassen.','Elektronische Gebetskette','Gedenken auswählen','Zum Zählen tippen','Ziel:','Tasbih','Zurücksetzen','Datum wird geladen...','Datum gemäß dem auf diesem Gerät berechneten Hidschri-Kalender.','Grundlagen des Tadschwīd','Die schönsten Namen Allahs — die Namen werden ohne zusätzliche Erklärungen oder Bedeutungen angezeigt.','Über Rafiq','Rafiq ist ein digitaler Ort, der Muslimen beim Lesen des Korans, beim Gedenken, beim Tasbih und beim Erlernen der Tadschwīd-Grundlagen hilft.','Gestaltung und Entwicklung: Ingenieurin Rawan Mohammad Abdullah','Muslimische Länder und Gemeinschaften','Die Auswahl umfasst Länder aus aller Welt, darunter Länder mit muslimischer Mehrheit und Länder mit großen muslimischen Minderheiten.','Rafiq • O Allah, nimm es an und mache es nützlich.','Starten','Hidschri-Kalender','Dauerhafte Wohltätigkeit','O Allah, mache dieses Werk aufrichtig für Dich und nützlich für Muslime überall auf der Welt.'];
+UI_TRANSLATIONS.ru=['Ночной режим','Установить Rafiq','Главная','Коран','Зикр','Тасбих','Дата хиджры','Таджвид','Имена Аллаха','О приложении','Добро пожаловать в Rafiq','Наполните свой день поминанием Аллаха','Каждый день — аят, поминание и доброе дело.','Подготовлено: инженер Раван Мохаммад Абдуллах','Показать дату хиджры','Что вы хотите сделать сегодня?','Священный Коран','Суры и прослушивание','Ежедневные поминания','Ежедневный тасбих','Сегодняшняя исламская дата','Изучать таджвид','Правила и примеры','Прекрасные имена Аллаха','Познакомиться с именами','Ваш ежедневный вирд','Выделяйте постоянное время для Корана и поминания, пусть даже немного.','Выполнено 0 из 3','Я выполнил(а) вирд','Чтец','Открыть суру','▶ Воспроизвести суру полностью','Выберите суру, затем нажмите «Открыть суру».','Текст Корана в османском письме из quran-uthmani через AlQuran Cloud; текст аятов сохранён как в источнике. Источник:','Проект Tanzil','Аудиочтение выбранного чтеца. Для загрузки и воспроизведения нужен интернет.','Нажмите «Готово» после чтения поминания, чтобы отметить вирд.','Электронные чётки','Выберите поминание','Нажмите для подсчёта','Цель:','Поминать','Сбросить','Загрузка даты...','Дата по календарю хиджры, рассчитанному на этом устройстве.','Основы таджвида','Прекрасные имена Аллаха — имена показаны без дополнительных объяснений или значений.','О приложении Rafiq','Rafiq — цифровое пространство, помогающее мусульманам читать Коран, совершать поминания, пользоваться тасбихом и изучать основы таджвида.','Дизайн и разработка: инженер Раван Мохаммад Абдуллах','Мусульманские страны и сообщества','Список включает страны всего мира, в том числе страны с мусульманским большинством и страны с крупными мусульманскими меньшинствами.','Rafiq • О Аллах, прими это и сделай полезным.','Начать','Календарь хиджры','Непрерывная милостыня','О Аллах, сделай это дело искренним ради Тебя и полезным для мусульман повсюду.'];
+UI_TRANSLATIONS.sw=['Hali ya usiku','Sakinisha Rafiq','Nyumbani','Qurani','Dhikri','Tasbihi','Tarehe ya Hijria','Tajwid','Majina ya Allah','Kuhusu','Karibu Rafiq','Jaza siku yako kwa kumkumbuka Allah','Kila siku aya moja, dhikri moja na tendo moja jema.','Imeandaliwa na: Mhandisi Rawan Mohammad Abdullah','Tazama tarehe ya Hijria','Ungependa kufanya nini leo?','Qurani Tukufu','Sura na usikilizaji','Dhikri za kila siku','Tasbihi ya kila siku','Tarehe ya Kiislamu ya leo','Jifunze tajwid','Kanuni na mifano','Majina mazuri ya Allah','Yafahamu majina','Wird yako ya kila siku','Tenga muda wa kudumu kwa Qurani na dhikri, hata kama ni mfupi.','0 kati ya 3 zimekamilika','Nimekamilisha wird','Msomaji','Fungua sura','▶ Cheza sura nzima','Chagua sura, kisha bonyeza “Fungua sura”.','Maandishi ya Qurani kwa hati ya Uthmani kutoka quran-uthmani kupitia AlQuran Cloud; aya zimehifadhiwa kama zilivyo kwenye chanzo. Rejea:','Mradi wa Tanzil','Sauti ya usomaji kutoka kwa msomaji aliyechaguliwa. Intaneti inahitajika kupakia na kucheza.','Bonyeza “Imekamilika” baada ya kusoma dhikri ili kurekodi wird yako.','Tasbihi ya kielektroniki','Chagua dhikri','Bonyeza kuhesabu','Lengo:','Sema tasbihi','Weka upya','Inapakia tarehe...','Tarehe kulingana na kalenda ya Hijria iliyohesabiwa kwenye kifaa hiki.','Misingi ya tajwid','Majina mazuri ya Allah — majina yanaonyeshwa bila maelezo au maana zilizoongezwa.','Kuhusu Rafiq','Rafiq ni nafasi ya kidijitali inayowasaidia Waislamu kusoma Qurani, kufanya dhikri, kutumia tasbihi na kujifunza misingi ya tajwid.','Imeundwa na kutengenezwa na: Mhandisi Rawan Mohammad Abdullah','Nchi na jamii za Kiislamu','Orodha inajumuisha nchi kutoka duniani kote, zikiwemo nchi zenye Waislamu wengi na nchi zenye jamii kubwa za Waislamu wachache.','Rafiq • Ee Allah, ikubali na uifanye yenye manufaa.','Anza','Kalenda ya Hijria','Sadaka endelevu','Ee Allah, fanya kazi hii iwe ya dhati kwa ajili Yako na yenye manufaa kwa Waislamu kila mahali.'];
+
+UI_TRANSLATIONS.ja=['ダークモード','Rafiqをインストール','ホーム','クルアーン','ズィクル（神への唱念）','タスビーフ','ヒジュラ暦の日付','タジュウィード','アッラーの御名','アプリについて','Rafiqへようこそ','アッラーを想いながら一日を過ごしましょう','毎日、一つの節、一つの唱念、そして一つの善行。','作成：エンジニア Rawan Mohammad Abdullah','ヒジュラ暦の日付を見る','今日は何をしますか？','聖クルアーン','スーラと朗読','毎日のズィクル','毎日のタスビーフ','今日のイスラム暦','タジュウィードを学ぶ','規則と例','アッラーの最も美しい御名','御名を知る','毎日のウィルド','短い時間でも、クルアーンと唱念のための時間を毎日設けましょう。','3件中0件完了','ウィルドを終えました','朗読者','スーラを開く','▶ スーラ全体を再生','スーラを選び、「スーラを開く」を押してください。','AlQuran Cloudのquran-uthmani版によるウスマーン体のクルアーン本文。節は提供元のまま保持しています。参照：','タンジール・プロジェクト','選択した朗読者による音声朗読です。読み込みと再生にはインターネット接続が必要です。','唱念を読んだ後、「完了」を押してウィルドを記録してください。','電子タスビーフ','唱念を選択','押して数える','目標：','唱念する','リセット','日付を表示しています...','この端末で計算されたヒジュラ暦に基づく日付です。','タジュウィードの基本','アッラーの最も美しい御名 — 説明や意味を加えず、御名のみを表示します。','Rafiqについて','Rafiqは、クルアーンの読誦、ズィクル、タスビーフ、タジュウィードの基本を学ぶためのデジタルスペースです。','デザイン・開発：エンジニア Rawan Mohammad Abdullah','イスラム教徒の国々と共同体','イスラム教徒が多数を占める国や、大きなイスラム教徒少数派がいる国を含む、世界各地の国々を掲載しています。','Rafiq • アッラーよ、お受け入れください。有益なものとしてください。','始める','ヒジュラ暦','継続する喜捨','アッラーよ、この活動をあなたのために誠実なものとし、世界中のイスラム教徒に役立つものとしてください。'];
+UI_TRANSLATIONS.zh=['深色模式','安装 Rafiq','首页','古兰经','赞念（记念真主）','念珠计数','伊斯兰历日期','诵读规则','真主的尊名','关于应用','欢迎使用 Rafiq','让真主的记念充满你的一天','每天一节经文、一段赞念和一件善事。','制作：工程师 Rawan Mohammad Abdullah','查看伊斯兰历日期','今天你想做什么？','尊贵的古兰经','章节与诵读','每日赞念','每日念珠计数','今日伊斯兰日期','学习诵读规则','规则与示例','真主最美的尊名','认识这些尊名','每日诵读功课','每天留出固定时间诵读古兰经和记念真主，时间短也可以。','已完成 0/3 项','我已完成诵读功课','诵读者','打开章节','▶ 播放整章','请选择一个章节，然后点击“打开章节”。','来自 AlQuran Cloud 的 quran-uthmani 奥斯曼体古兰经文本；经文保持来源原样。参考：','坦齐勒项目','音频由所选诵读者朗读。加载和播放需要互联网连接。','读完赞念后，点击“完成”以记录你的诵读功课。','电子念珠','选择赞念内容','点击计数','目标：','计数','重置','正在显示日期……','日期依据此设备计算的伊斯兰历。','诵读规则基础','真主最美的尊名——仅显示尊名，不添加解释或含义。','关于 Rafiq','Rafiq 是一个数字空间，帮助穆斯林诵读古兰经、记念真主、使用念珠，并了解诵读规则基础。','设计与开发：工程师 Rawan Mohammad Abdullah','穆斯林国家与社群','列表包含世界各地的国家，包括穆斯林占多数的国家以及拥有较大穆斯林少数群体的国家。','Rafiq • 真主啊，求您接受，并使它带来益处。','开始','伊斯兰历','持续施舍','真主啊，求您使这项工作纯粹为您而做，并造福世界各地的穆斯林。','工程师 Rawan Mohammad Abdullah','已加载经文：','陪伴你诵读古兰经、记念真主和礼拜'];
+
+UI_SOURCE.push('المهندسة روان محمد عبد الله','عدد الآيات المحمّلة:','رفيقك للقرآن والأذكار والعبادة');
+for(const [lang,values] of Object.entries({
+ en:['Engineer Rawan Mohammad Abdullah','Ayahs loaded:','Your companion for Quran, remembrance, and worship'],fr:['Ingénieure Rawan Mohammad Abdullah','Versets chargés :','Votre compagnon pour le Coran, les invocations et l’adoration'],fa:['مهندس روان محمد عبدالله','آیات بارگیری‌شده:','همراه شما برای قرآن، ذکر و عبادت'],bn:['প্রকৌশলী রাওয়ান মুহাম্মদ আবদুল্লাহ','লোড হওয়া আয়াত:','কুরআন, যিকির ও ইবাদতে আপনার সঙ্গী'],id:['Insinyur Rawan Mohammad Abdullah','Ayat dimuat:','Sahabat Anda untuk Al-Qur’an, zikir, dan ibadah'],tr:['Mühendis Rawan Mohammad Abdullah','Yüklenen ayetler:','Kur’an, zikir ve ibadette yol arkadaşınız'],ur:['انجینئر روان محمد عبداللہ','لوڈ شدہ آیات:','قرآن، ذکر اور عبادت میں آپ کا ساتھی'],ms:['Jurutera Rawan Mohammad Abdullah','Ayat dimuatkan:','Teman anda untuk al-Quran, zikir dan ibadah'],zh:['工程师 Rawan Mohammad Abdullah','已加载经文：','您诵读古兰经、纪念真主和礼拜的伙伴'],de:['Ingenieurin Rawan Mohammad Abdullah','Geladene Verse:','Dein Begleiter für Koran, Gedenken und Gottesdienst'],ru:['Инженер Раван Мохаммад Абдуллах','Загружено аятов:','Ваш спутник в чтении Корана, поминании и поклонении'],sw:['Mhandisi Rawan Mohammad Abdullah','Aya zilizopakiwa:','Mwenza wako katika Qurani, dhikri na ibada']
+}))UI_TRANSLATIONS[lang].push(...values);
+const navLabels={
+ar:['الرئيسية','القرآن','الأذكار','السبحة','التاريخ الهجري','التجويد','أسماء الله','عن التطبيق'],
+en:['Home','Quran','Adhkar','Tasbih','Hijri date','Tajweed','Names of Allah','About'],
+ja:['ホーム','クルアーン','ズィクル（神への唱念）','タスビーフ','ヒジュラ暦','タジュウィード','アッラーの美名','アプリについて'],
+tr:['Ana sayfa','Kur’an','Zikirler','Tesbih','Hicri tarih','Tecvid','Allah’ın isimleri','Hakkında'],
+ur:['صفحۂ اول','قرآن','اذکار','تسبیح','ہجری تاریخ','تجوید','اللہ کے نام','تعارف'],
+id:['Beranda','Al-Qur’an','Zikir','Tasbih','Tanggal Hijriah','Tajwid','Asmaul Husna','Tentang'],
+bn:['হোম','কুরআন','যিকির','তাসবিহ','হিজরি তারিখ','তাজবিদ','আল্লাহর নাম','পরিচিতি'],
+ms:['Utama','Al-Quran','Zikir','Tasbih','Tarikh Hijri','Tajwid','Nama Allah','Tentang'],
+fa:['خانه','قرآن','اذکار','تسبیح','تاریخ هجری','تجوید','نام‌های خدا','درباره'],
+zh:['首页','古兰经','赞念','念珠','伊斯兰历日期','诵读规则','真主的尊名','关于'],
+fr:['Accueil','Coran','Invocations','Chapelet','Date hégirienne','Tajwid','Noms d’Allah','À propos'],
+de:['Startseite','Koran','Bittgebete','Gebetskette','Hidschri-Datum','Tadschwīd','Allahs Namen','Über'],
+ru:['Главная','Коран','Зикр','Тасбих','Дата хиджры','Таджвид','Имена Аллаха','О приложении'],
+sw:['Nyumbani','Qurani','Dhikri','Tasbihi','Tarehe ya Hijria','Tajwid','Majina ya Allah','Kuhusu']};
+const originalTextNodes=new Map();
+function translatedPhrase(source,lang){const i=UI_SOURCE.indexOf(source);if(i<0)return source;const arr=UI_TRANSLATIONS[lang];return arr&&arr[i]||source;}
+function setNodeText(node,lang){const original=originalTextNodes.get(node);if(original===undefined)return;let value=original;for(const phrase of [...UI_SOURCE].sort((a,b)=>b.length-a.length)){if(value.includes(phrase)){value=value.replace(phrase,translatedPhrase(phrase,lang));}}node.nodeValue=value;}
+function applyStaticTranslations(lang){
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode()){const node=walker.currentNode,p=node.parentElement;if(!p||!node.nodeValue.trim())continue;
+  if(p.closest('script,style,noscript,#quranText,#azkarList,#tajweed .card,#namesGrid,#appLanguage,#surahSelect,#reciter,#dhikr'))continue;
+  if(p.closest('.arabic,.latin-translit'))continue;
+  if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);
+  nodes.push(node);
+ }
+ nodes.forEach(node=>setNodeText(node,lang));
+ // Translate interface labels/options while preserving reciter names and sacred dhikr choices.
+ const label=document.querySelector('label[for="reciter"]');if(label){if(!originalTextNodes.has(label.firstChild)&&label.firstChild)originalTextNodes.set(label.firstChild,label.firstChild.nodeValue);if(label.firstChild)setNodeText(label.firstChild,lang);}
+ // Translate the dhikr selector label separately; keep the sacred dhikr options in Arabic.
+ const dhikrLabel=document.querySelector('label[for="dhikr"]');
+ if(dhikrLabel){
+  const dhikrLabelText={ar:'اختر الذكر',ja:'ズィクルを選択',zh:'选择赞念'};
+  dhikrLabel.textContent=dhikrLabelText[lang]||translatedPhrase('اختر الذكر',lang);
+ }
+ const open=document.querySelector('#quran button[onclick="loadSurah()"]');if(open)open.textContent=translatedPhrase('افتح السورة',lang);
+ const play=document.querySelector('#quran button[onclick="playFullSurah()"]');if(play)play.textContent=translatedPhrase('▶ تشغيل السورة كاملة',lang);
+ const count=document.getElementById('surahCompleteness');if(count&&count.dataset.loadedCount)count.textContent=(lang==='ar'?'عدد الآيات المحمّلة: ':({en:'Ayahs loaded: ',fr:'Versets chargés : ',fa:'آیات بارگیری‌شده: ',bn:'লোড হওয়া আয়াত: ',id:'Ayat dimuat: ',tr:'Yüklenen ayetler: '}[lang]||'Ayahs loaded: '))+count.dataset.loadedCount;
+}
+
+function rafiqRomanizeArabic(value){
+ const map={'ا':'a','أ':'a','إ':'i','آ':'aa','ء':'','ؤ':'u','ئ':'i','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'ah','و':'w','ي':'y','ى':'a','ﻻ':'la',' ':' '};
+ const marks={'َ':'a','ُ':'u','ِ':'i','ً':'an','ٌ':'un','ٍ':'in','ّ':'','ْ':'','ٰ':'aa'};
+ let out='';
+ for(const ch of value) out += (marks[ch]!==undefined?marks[ch]:(map[ch]!==undefined?map[ch]:ch));
+ return out.replace(/اَلْ/g,'al-').replace(/الْ/g,'al-').replace(/\s+/g,' ').trim();
+}
+const rafiqTajweed = [
+ {title:'الإظهار الحلقي', titleEn:'Izhar (Clear pronunciation)', titleSw:'Izhar (Matamshi wazi)', ar:'إخراج النون الساكنة أو التنوين واضحين من غير إدغام، إذا جاء بعدهما أحد حروف الحلق: ء، هـ، ع، ح، غ، خ.', sw:'Kutamka nūn sākinah au tanwīn kwa uwazi bila kuziunganisha na herufi inayofuata. Hutokea zikifuatiwa na mojawapo ya herufi za koo: ء، هـ، ع، ح، غ، خ.', en:'Pronounce the silent noon or tanween clearly without merging it into the next letter. This occurs before one of the throat letters: ء، هـ، ع، ح، غ، خ.', example:'مِنْ هَادٍ'},
+ {title:'الإدغام', titleEn:'Idgham (Merging)', titleSw:'Idgham (Kuunganisha)', ar:'إدخال النون الساكنة أو التنوين في الحرف الذي بعدهما، وحروفه: ي، ر، م، ل، و، ن. وينقسم إلى إدغام بغنة وإدغام بغير غنة.', sw:'Kuunganisha nūn sākinah au tanwīn na herufi inayofuata. Herufi zake ni: ي، ر، م، ل، و، ن. Kuna idghām pamoja na ghunnah na bila ghunnah.', en:'Merge the silent noon or tanween into the following letter. Its letters are ي، ر، م، ل، و، ن. It is divided into merging with ghunnah and without ghunnah.', example:'مَنْ يَعْمَلْ'},
+ {title:'الإقلاب', titleEn:'Iqlab (Conversion)', titleSw:'Iqlab (Kubadilisha)', ar:'قلب النون الساكنة أو التنوين ميماً مخفاة مع الغنة عند حرف الباء.', sw:'Kubadilisha nūn sākinah au tanwīn kuwa mīm iliyofichwa pamoja na ghunnah kabla ya herufi ب.', en:'Change the silent noon or tanween into a concealed meem with ghunnah before the letter ب.', example:'مِنْ بَعْدِ'},
+ {title:'الإخفاء الحقيقي', titleEn:'Ikhfa (Concealment)', titleSw:'Ikhfa (Kuficha)', ar:'النطق بالنون الساكنة أو التنوين بحالة بين الإظهار والإدغام مع الغنة عند حروف الإخفاء الخمسة عشر.', sw:'Kutamka nūn sākinah au tanwīn kwa hali ya kati ya izh-hār na idghām, pamoja na ghunnah, kabla ya herufi 15 za ikhfa.', en:'Pronounce the silent noon or tanween in a way between clear pronunciation and merging, with ghunnah, before the fifteen ikhfa letters.', example:'مِنْ شَرِّ'},
+ {title:'القلقلة', titleEn:'Qalqalah (Echoing sound)', titleSw:'Qalqalah (Mtetemo wa sauti)', ar:'اضطراب الصوت عند النطق بحروف قطب جد إذا كانت ساكنة.', sw:'Kutoa mtetemo mdogo wa sauti unapotamka herufi za قُطْبُ جَدّ zikiwa sākinah.', en:'A slight echoing or bouncing sound when pronouncing the letters قُطْبُ جَدّ with sukoon.', example:'الْفَلَقْ'},
+ {title:'المدود', titleEn:'Madd (Elongation)', titleSw:'Madd (Kurefusha sauti)', ar:'إطالة الصوت بحرف من حروف المد. للمدود أنواع ومقادير مختلفة بحسب السبب والرواية.', sw:'Kurefusha sauti kwa kutumia mojawapo ya herufi za madd. Aina na vipimo vya madd hutofautiana kulingana na sababu na riwaya.', en:'Lengthen the sound using one of the madd letters. The types and durations vary according to the cause and the recitation transmission.', example:'قَالَ'}
+];
+function rafiqRenderSpecial(lang){
+ const section=document.querySelector('#tajweed');
+ if(section){
+  const cards=section.querySelectorAll('.card');
+  rafiqTajweed.forEach((item,i)=>{
+   const card=cards[i]; if(!card)return;
+   const desc=lang==='ar'?item.ar:(lang==='sw'?item.sw:item.en);
+   const label=lang==='ar'?'مثال':(lang==='sw'?'Mfano':'Example');
+   const title=lang==='ar'?item.title:(lang==='sw'?item.titleSw:item.titleEn);
+   card.innerHTML=`<h3 dir="${lang==='ar'?'rtl':'ltr'}">${i+1}. ${title}</h3><p dir="${['ar','ur','fa'].includes(lang)?'rtl':'ltr'}">${desc}</p><p class="pill"><span>${label}: ${item.example}</span><br><span class="latin-translit" dir="ltr">${rafiqRomanizeArabic(item.example)}</span></p>`;
+  });
+  const notice=section.querySelector('.notice');
+  if(notice)notice.textContent=lang==='ar'?'هذا القسم مدخل مبسط، ولا يغني عن التلقي والمشافهة على يد معلّم/ة متقن/ة.':(lang==='sw'?'Sehemu hii ni utangulizi rahisi; haichukui nafasi ya kujifunza moja kwa moja kwa mwalimu mahiri.':'This section is a simplified introduction and does not replace learning directly with a qualified teacher.');
+ }
+ const grid=document.getElementById('namesGrid');
+ if(grid&&Array.isArray(names)){
+  grid.innerHTML=names.map(n=>`<div class="tile" style="text-align:center;min-height:76px"><b dir="rtl">${n}</b><div class="latin-translit" dir="ltr" style="margin-top:7px;font-size:14px;color:var(--muted)">${rafiqRomanizeArabic(n)}</div></div>`).join('');
+ }
+}
+
+function setAppLanguage(lang){
+ localStorage.setItem('rafiq_language',lang);document.documentElement.lang=lang;document.documentElement.dir=['ar','ur','fa'].includes(lang)?'rtl':'ltr';
+ // يبقى محتوى القرآن عربياً من اليمين إلى اليسار مهما كانت لغة واجهة التطبيق.
+ const quranSection=document.getElementById('quran'),quranContent=document.getElementById('quranText');if(quranSection){quranSection.setAttribute('dir','rtl');quranSection.style.setProperty('direction','rtl','important');}if(quranContent){quranContent.setAttribute('dir','rtl');quranContent.style.setProperty('direction','rtl','important');}
+ [...document.querySelectorAll('#tabs button')].forEach((b,i)=>b.textContent=(navLabels[lang]||navLabels.en)[i]);
+ applyStaticTranslations(lang);
+ rafiqRenderSpecial(lang);
+ if(typeof renderAzkar==='function')renderAzkar();
+ const qbox=document.getElementById('quranText');if(qbox&&!qbox.querySelector('.ayah'))qbox.textContent=({en:'Choose a surah, then tap “Open surah”.',fr:'Choisissez une sourate, puis appuyez sur « Ouvrir la sourate ».',fa:'یک سوره انتخاب کنید و سپس «باز کردن سوره» را بزنید.',bn:'একটি সূরা বেছে “সূরা খুলুন” চাপুন।',id:'Pilih surah, lalu tekan “Buka surah”.',tr:'Bir sure seçin ve “Sureyi aç” düğmesine basın.',ur:'ایک سورت منتخب کریں، پھر «سورت کھولیں» دبائیں۔',ms:'Pilih surah, kemudian tekan “Buka surah”.',zh:'选择一个章节，然后点击“打开章节”。',de:'Wähle eine Sure und tippe auf „Sure öffnen“.',ru:'Выберите суру, затем нажмите «Открыть суру».',sw:'Chagua sura, kisha bonyeza “Fungua sura”.'}[lang]||'اختَر سورة ثم اضغط «افتح السورة».');
+ if(typeof updateHijriDate==='function')updateHijriDate();
+}
+languageSelect.addEventListener('change',e=>setAppLanguage(e.target.value));
+const savedLanguage=localStorage.getItem('rafiq_language')||'ar';languageSelect.value=savedLanguage;setAppLanguage(savedLanguage);
+
+// تثبيت كتطبيق عند استضافته على HTTPS أو localhost.
+let installPrompt=null;const installButton=document.getElementById('installApp');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installButton.style.display='inline-block';});
+installButton.addEventListener('click',async()=>{if(!installPrompt){alert('للتثبيت افتحي رفيق من Chrome عبر رابط HTTPS ثم من القائمة اختاري إضافة إلى الشاشة الرئيسية.');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.style.display='none';});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+</script>
+</body>
+</html>
